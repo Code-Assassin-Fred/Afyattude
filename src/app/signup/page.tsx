@@ -15,7 +15,7 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
 
   React.useEffect(() => {
-    if (user) router.push("/profile");
+    if (user) router.push("/"); // 👈 redirect to page.tsx
   }, [user, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,7 +30,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await signup(email, password);
-      router.push("/profile");
+      router.push("/"); // 👈 redirect to page.tsx
     } catch (err: any) {
       setError(err.message || "Failed to sign up");
       console.error(err);
@@ -44,7 +44,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await signInWithGoogle();
-      router.push("/profile");
+      router.push("/"); // 👈 redirect to page.tsx
     } catch (err: any) {
       setError(err.message || "Google sign-up failed");
       console.error(err);
