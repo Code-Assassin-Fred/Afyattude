@@ -12,7 +12,7 @@ const Hero = () => {
             
             {/* Headline */}
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mb-4 leading-tight tracking-tight">
-              Afyattude! – Your Path to Better Health
+              Your Path to Better Health
             </h1>
 
             {/* Body Text */}
