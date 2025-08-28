@@ -38,13 +38,6 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
       <section className="mx-auto max-w-6xl px-6 py-12">
-        {/* <div className="mb-10 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight">Contact Us</h1>
-          <p className="mt-2 text-slate-600">
-            Call or WhatsApp to book your free discovery session.
-          </p>
-        </div> */}
-
         <div className="grid gap-8 md:grid-cols-2">
           <aside className="rounded-2xl border border-slate-200 p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Contact Information</h2>
@@ -144,7 +137,6 @@ export default function ContactPage() {
                     inputMode="tel"
                     pattern="[0-9+\-()\s]{7,}"
                     className="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0a2a66]"
-                    placeholder="0739 140 078"
                     defaultValue="0739140078"
                   />
                 </div>
