@@ -25,7 +25,7 @@ function Counter({ from = 0, to }: { from?: number; to: number }) {
     if (isInView) {
       const controls = animate(count, to, {
         duration: 3,
-        ease: [0.16, 1, 0.3, 1], // smoother cubic-bezier easing
+        ease: [0.16, 1, 0.3, 1],
       });
       return controls.stop;
     }
@@ -55,12 +55,22 @@ export default function OurApproach() {
             viewport={{ once: true }}
             className="relative h-80 w-full"
           >
-            <Image
-              src="/Approach 2.png"
-              alt="Our Approach"
-              fill
-              className="object-cover rounded-2xl shadow-lg"
-            />
+            <div className="block md:hidden relative h-80 w-full">
+              <Image
+                src="/mobile-approach.png"
+                alt="Our Approach Mobile"
+                fill
+                className="object-cover rounded-2xl shadow-lg"
+              />
+            </div>
+            <div className="hidden md:block relative h-80 w-full">
+              <Image
+                src="/Approach 2.png"
+                alt="Our Approach Desktop"
+                fill
+                className="object-cover rounded-2xl shadow-lg"
+              />
+            </div>
           </motion.div>
 
           <motion.div
@@ -90,7 +100,7 @@ export default function OurApproach() {
                 },
               }}
               viewport={{ once: true }}
-              className="mt-8 grid grid-cols-3 gap-4 text-center"
+              className="mt-8 flex flex-col md:grid md:grid-cols-3 gap-4 text-center"
             >
               {[{ to: 1500, label: "Patients" }, { to: 20, label: "Years" }, { to: 5, label: "Countries" }].map(
                 (item, i) => (
