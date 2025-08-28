@@ -17,8 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AfYattude",
+  title: "Afyattude",
   description: "Your app description here",
+  icons: {
+    icon: "/Logo.jpg", 
+  },
 };
 
 export default function RootLayout({
