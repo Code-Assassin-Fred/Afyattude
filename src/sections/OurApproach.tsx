@@ -57,7 +57,7 @@ export default function OurApproach() {
           >
             <div className="block md:hidden relative h-80 w-full">
               <Image
-                src="/Approach 2.png"
+                src="/Approach.png"
                 alt="Our Approach Mobile"
                 fill
                 className="object-cover rounded-2xl shadow-lg"
