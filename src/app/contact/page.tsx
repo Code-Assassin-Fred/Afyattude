@@ -39,6 +39,7 @@ export default function ContactPage() {
     <main className="min-h-screen bg-white text-slate-800">
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-8 md:grid-cols-2">
+          {/* Contact Info */}
           <aside className="rounded-2xl border border-slate-200 p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Contact Information</h2>
             <div className="mt-4 space-y-4 text-sm leading-6">
@@ -78,13 +79,12 @@ export default function ContactPage() {
 
               <div>
                 <p className="font-medium">Business Hours</p>
-                <p className="text-slate-600">
-                  Monday - Friday: 8:00 AM - 6:00 PM
-                </p>
+                <p className="text-slate-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
               </div>
             </div>
           </aside>
 
+          {/* Contact Form */}
           <div className="rounded-2xl border border-slate-200 p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Send a Message</h2>
 
@@ -102,7 +102,13 @@ export default function ContactPage() {
             <form onSubmit={onSubmit} className="mt-6 space-y-5" autoComplete="on">
               <input type="hidden" name="access_key" value="c8828230-4ad7-42ba-b93e-f2ba31345b56" />
               <input type="hidden" name="subject" value="New Contact Form Submission" />
-              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -137,7 +143,6 @@ export default function ContactPage() {
                     inputMode="tel"
                     pattern="[0-9+\-()\s]{7,}"
                     className="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0a2a66]"
-                    defaultValue="0739140078"
                   />
                 </div>
 
