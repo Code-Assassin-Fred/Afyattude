@@ -1,10 +1,21 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "../../context/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function ContactPage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState<string>("");
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,56 +46,45 @@ export default function ContactPage() {
     }
   }
 
+  if (loading || !user) {
+    return null;
+  }
+
   return (
     <main className="min-h-screen bg-white text-slate-800">
       <section className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-8 md:grid-cols-2">
-          {/* Contact Info */}
           <aside className="rounded-2xl border border-slate-200 p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Contact Information</h2>
             <div className="mt-4 space-y-4 text-sm leading-6">
               <div>
-                <p className="font-medium">Phone / WhatsApp</p>
-                <a href="tel:0739140078" className="text-slate-600 hover:underline">
-                  0739 140 078
+                <p className="font-medium">Joseph Ndiang'ui Githinji</p>
+                <p className="text-slate-600">BSc Nursing and Insulin IQ certified coach</p>
+                <a href="mailto:Joseph.githinji@afya-watch.com" className="text-slate-600 hover:underline">
+                  Joseph.githinji@afya-watch.com
                 </a>
-                <div className="mt-1">
+                <div>
                   <a
-                    href="https://wa.me/254739140078"
-                    className="inline-flex items-center rounded-xl bg-[#0a2a66] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#0a2a66]/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0a2a66]"
+                    href="https://www.myinsuliniq.com/joseph-ndiangui-githinji"
+                    className="inline-flex items-center rounded-xl bg-[#0a2a66] px-4 py-2 text-sm font-medium text-white shadow-sm mt-1 hover:bg-[#0a2a66]/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0a2a66]"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    WhatsApp
+                    Website
                   </a>
                 </div>
               </div>
 
               <div>
-                <p className="font-medium">Email</p>
-                <a
-                  href="mailto:joseph.githinji@afya-watch.com"
-                  className="text-slate-600 hover:underline"
-                >
-                  joseph.githinji@afya-watch.com
+                <p className="font-medium">Ruth Wanja</p>
+                <p className="text-slate-600">BSc Nutrition and Dietetics, Registered Clinical Nutritionist</p>
+                <a href="mailto:Ruth.wanja@afya-watch.com" className="text-slate-600 hover:underline">
+                  Ruth.wanja@afya-watch.com
                 </a>
-              </div>
-
-              <div>
-                <p className="font-medium">Location</p>
-                <p className="text-slate-600">
-                  Suite 9, AACC, Waiyaki Way
-                  <br /> Westlands, Nairobi Kenya
-                  <br /> PO Box 18912-001 Nairobi
-                </p>
-              </div>
-
-              <div>
-                <p className="font-medium">Business Hours</p>
-                <p className="text-slate-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
               </div>
             </div>
           </aside>
 
-          {/* Contact Form */}
           <div className="rounded-2xl border border-slate-200 p-6 shadow-sm">
             <h2 className="text-xl font-semibold">Send a Message</h2>
 
@@ -102,13 +102,7 @@ export default function ContactPage() {
             <form onSubmit={onSubmit} className="mt-6 space-y-5" autoComplete="on">
               <input type="hidden" name="access_key" value="c8828230-4ad7-42ba-b93e-f2ba31345b56" />
               <input type="hidden" name="subject" value="New Contact Form Submission" />
-              <input
-                type="checkbox"
-                name="botcheck"
-                className="hidden"
-                tabIndex={-1}
-                autoComplete="off"
-              />
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -151,11 +145,11 @@ export default function ContactPage() {
                   <select
                     name="contact_method"
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0a2a66]"
-                    defaultValue="WhatsApp"
+                    defaultValue="Email"
                   >
+                    <option>Email</option>
                     <option>WhatsApp</option>
                     <option>Phone Call</option>
-                    <option>Email</option>
                   </select>
                 </div>
               </div>

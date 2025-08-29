@@ -26,6 +26,12 @@ const PartnersSection = () => {
       website: "https://pearlhospital.co.ke",
       logo: "/Pearl Hospital.png",
       description: "Excellence in healthcare"
+    },
+    {
+      name: "DKL",
+      website: "https://www.dkl.co.ke/",
+      logo: "/dkl.png",
+      description: "Innovative and accessible medical laboratory services"
     }
   ];
 
@@ -41,7 +47,7 @@ const PartnersSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
           {partners.map((partner, index) => (
             <Link
               key={index}
@@ -50,8 +56,8 @@ const PartnersSection = () => {
               rel="noopener noreferrer"
               className="group"
             >
-              <div className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 ease-in-out">
-                <div className="h-24 w-full flex items-center justify-center mb-6 relative">
+              <div className="bg-white rounded-xl p-4 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out">
+                <div className="h-20 w-full flex items-center justify-center mb-4 relative">
                   <div className="w-full h-full relative bg-gray-100 rounded-lg flex items-center justify-center">
                     <Image
                       src={partner.logo}
@@ -63,16 +69,16 @@ const PartnersSection = () => {
                 </div>
 
                 <div className="text-center">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2 group-hover:text-teal-600 transition-colors">
+                  <h3 className="text-md font-semibold text-gray-800 mb-1 group-hover:text-teal-600 transition-colors">
                     {partner.name}
                   </h3>
-                  <p className="text-gray-600 text-sm mb-4">
+                  <p className="text-gray-600 text-xs mb-2">
                     {partner.description}
                   </p>
-                  <div className="inline-flex items-center text-teal-600 font-medium text-sm group-hover:text-teal-700 transition-colors">
+                  <div className="inline-flex items-center text-teal-600 font-medium text-xs group-hover:text-teal-700 transition-colors">
                     Visit Website
                     <svg 
-                      className="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform" 
+                      className="ml-1 w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" 
                       fill="none" 
                       stroke="currentColor" 
                       viewBox="0 0 24 24"

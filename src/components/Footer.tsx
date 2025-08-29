@@ -6,7 +6,7 @@ const Footer = () => {
     { href: '/appointment', label: 'Appointments' },
     { href: '/contact', label: 'Contact' },
     { href: '/about', label: 'About' },
-    { href: '/Resources', label: 'Events' },
+    { href: '/Resources', label: 'Resources' },
   ];
 
   return (
@@ -48,9 +48,9 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <span className="text-blue-400">📍</span>
                 <div className="space-y-1">
-                  <p>Suite 9, AACC, Waiyaki Way</p>
-                  <p>Westlands, Nairobi Kenya</p>
-                  <p>PO Box 18912-001 Nairobi</p>
+                  <p>Visit us at KMA Centre, Block B.01</p>
+                  <p>Upperhill, Nairobi Kenya</p>
+                  <p>PO Box 48502-00100 Nairobi</p>
                 </div>
               </div>
             </div>

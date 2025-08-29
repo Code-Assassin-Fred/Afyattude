@@ -16,7 +16,7 @@ export default function AppointmentPage() {
   }, [user, loading, router]);
 
   if (loading || !user) {
-    return null; // Optionally render a loading spinner or nothing while redirecting
+    return null; 
   }
 
   return (

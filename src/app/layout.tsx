@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Afyattude",
-  description: "Your app description here",
+  description: "Your path to better health",
   icons: {
     icon: "/Logo.jpg", 
   },
