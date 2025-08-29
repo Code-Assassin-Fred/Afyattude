@@ -90,17 +90,18 @@ const Hero: React.FC = () => {
                       Get Started
                     </MotionLink>
                     <MotionLink
-                      href="/appointment"
-                      whileHover={{
-                        y: -4,
-                        scale: 1.05,
-                        boxShadow: "0px 8px 20px rgba(255,255,255,0.4)",
-                      }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                      className="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold text-base hover:bg-[#a7c0d8] hover:border-[#a7c0d8] transition-all duration-300 text-center w-full sm:w-auto"
-                    >
-                      Book Appointment
-                    </MotionLink>
+  href="/appointment"
+  whileHover={{
+    y: -4,
+    scale: 1.05,
+    boxShadow: "0px 8px 20px rgba(255,255,255,0.4)",
+  }}
+  transition={{ type: "spring", stiffness: 300 }}
+  className="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold text-base hover:bg-[#a7c0d8] hover:border-[#a7c0d8] transition-all duration-300 text-center w-full sm:w-auto mb-4 sm:mb-0"
+>
+  Book Appointment
+</MotionLink>
+
                   </div>
                 </motion.div>
               ) : (
