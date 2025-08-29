@@ -15,7 +15,6 @@ const Hero: React.FC = () => {
     let timer: ReturnType<typeof setTimeout>;
 
     if (firstCycle) {
-      // First cycle: 4s text → 10s image
       if (showText) {
         timer = setTimeout(() => {
           setShowText(false);
@@ -23,14 +22,12 @@ const Hero: React.FC = () => {
         }, 4000);
       }
     } else {
-      // Subsequent cycles: 10s each
       timer = setTimeout(() => setShowText((prev) => !prev), 10000);
     }
 
     return () => clearTimeout(timer);
   }, [showText, firstCycle]);
 
-  // Explicitly type variants
   const variants: Variants = {
     enter: (direction: "left" | "right") => ({
       x: direction === "left" ? 100 : -100,
@@ -48,7 +45,6 @@ const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
-          {/* MOBILE alternating logic */}
           <div className="block lg:hidden relative w-full h-[460px] overflow-hidden">
             <AnimatePresence custom={showText ? "left" : "right"}>
               {showText ? (
@@ -62,6 +58,9 @@ const Hero: React.FC = () => {
                   exit="exit"
                   transition={{ duration: 0.8, ease: "easeOut" }}
                 >
+                  <p className="text-sm text-slate-200 font-medium mb-2">
+                    Powered by Afya Watch Institute
+                  </p>
                   <h1 className="font-poppins text-2xl sm:text-3xl font-bold mb-6 leading-snug tracking-tight text-white drop-shadow-lg">
                     Your Path to Better Health
                   </h1>
@@ -77,8 +76,6 @@ const Hero: React.FC = () => {
                       body’s natural ability to thrive.
                     </p>
                   </div>
-
-                  {/* Buttons mobile (stack full width) */}
                   <div className="flex flex-col sm:flex-row gap-4 justify-center w-full px-4">
                     <MotionLink
                       href="/contact"
@@ -128,13 +125,15 @@ const Hero: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* DESKTOP view shows both at once */}
           <motion.div
             className="hidden lg:block lg:pr-8 text-left"
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
+            <p className="text-sm text-slate-200 font-medium mb-2">
+              Powered by Afya Watch Institute
+            </p>
             <h1 className="font-poppins text-4xl font-bold mb-6 leading-snug tracking-tight text-white drop-shadow-lg">
               Your Path to Better Health
             </h1>
@@ -150,8 +149,6 @@ const Hero: React.FC = () => {
                 body’s natural ability to thrive.
               </p>
             </div>
-
-            {/* Buttons desktop */}
             <div className="flex flex-col sm:flex-row gap-4 justify-start w-full">
               <MotionLink
                 href="/contact"
